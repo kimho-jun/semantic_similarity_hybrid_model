@@ -83,8 +83,8 @@ class TE_BERT(nn.Module):
             return output1_cls, output2_cls
 
         if self.mode == 'mean':
-            output1_mean = torch.mean(output1, dim = 1)
-            output2_mean = torch.mean(output2, dim = 1)
+            output1_mean = torch.sum(output1, dim = 1) / att1.sum(dim = 1)
+            output2_mean = torch.sum(output2, dim = 1) / att2.sum(dim = 1)
 
             return output1_mean, output2_mean
 
